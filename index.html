@@ -1,0 +1,664 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>Rakshitha Sathish | Aptitude & Soft Skills Trainer | Portfolio</title>
+    <!-- Google Fonts + Font Awesome -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700;14..32,800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: #0b0c10;
+            color: #eef2ff;
+            overflow-x: hidden;
+            scroll-behavior: smooth;
+        }
+
+        /* custom scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #1f1f2e;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #6c63ff;
+            border-radius: 20px;
+        }
+
+        /* glassmorphism + neumorphism mix */
+        .glass-card {
+            background: rgba(20, 22, 36, 0.65);
+            backdrop-filter: blur(12px);
+            border-radius: 2rem;
+            border: 1px solid rgba(108, 99, 255, 0.25);
+            box-shadow: 0 20px 35px -12px rgba(0,0,0,0.4), inset 0 1px 0 rgba(255,255,255,0.05);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        .glass-card:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 28px 40px -16px rgba(108, 99, 255, 0.3);
+            border-color: rgba(108, 99, 255, 0.6);
+        }
+
+        /* neumorphic elements */
+        .neumorph-btn {
+            background: #16182a;
+            border: none;
+            box-shadow: 6px 6px 12px #0a0b12, -4px -4px 10px #24263f;
+            transition: all 0.2s ease;
+        }
+        .neumorph-btn:active {
+            box-shadow: inset 4px 4px 8px #0a0b12, inset -2px -2px 6px #24263f;
+        }
+
+        /* navigation */
+        .navbar {
+            position: sticky;
+            top: 20px;
+            z-index: 1000;
+            width: 90%;
+            max-width: 1200px;
+            margin: 0 auto;
+            background: rgba(11, 12, 16, 0.75);
+            backdrop-filter: blur(16px);
+            border-radius: 60px;
+            padding: 0.8rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            border: 1px solid rgba(108, 99, 255, 0.4);
+            box-shadow: 0 15px 35px rgba(0,0,0,0.3);
+        }
+        .logo {
+            font-weight: 800;
+            font-size: 1.5rem;
+            background: linear-gradient(135deg, #c084fc, #6c63ff);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            letter-spacing: -0.5px;
+        }
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+            list-style: none;
+        }
+        .nav-links a {
+            text-decoration: none;
+            color: #eef2ff;
+            font-weight: 500;
+            transition: 0.2s;
+            font-size: 0.95rem;
+        }
+        .nav-links a:hover, .nav-links a.active {
+            color: #a78bfa;
+            text-shadow: 0 0 6px #6c63ff;
+        }
+        /* mobile menu */
+        .menu-icon {
+            display: none;
+            font-size: 1.8rem;
+            cursor: pointer;
+        }
+        @media (max-width: 780px) {
+            .nav-links {
+                position: fixed;
+                top: 80px;
+                right: -100%;
+                flex-direction: column;
+                background: rgba(10, 12, 22, 0.95);
+                backdrop-filter: blur(20px);
+                width: 70%;
+                height: auto;
+                padding: 2rem;
+                border-radius: 2rem;
+                gap: 1.5rem;
+                transition: 0.4s;
+                border: 1px solid #6c63ff;
+            }
+            .nav-links.active {
+                right: 5%;
+            }
+            .menu-icon {
+                display: block;
+            }
+            .navbar {
+                padding: 0.8rem 1.5rem;
+            }
+        }
+
+        /* scroll progress */
+        .progress-container {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 4px;
+            background: transparent;
+            z-index: 1100;
+        }
+        .progress-bar {
+            height: 4px;
+            background: linear-gradient(90deg, #6c63ff, #c084fc);
+            width: 0%;
+        }
+
+        /* sections */
+        section {
+            padding: 100px 5% 80px;
+            max-width: 1300px;
+            margin: 0 auto;
+        }
+        .hero {
+            min-height: 90vh;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 2rem;
+        }
+        .hero-content {
+            flex: 1;
+        }
+        .hero-badge {
+            font-size: 1rem;
+            background: rgba(108, 99, 255, 0.2);
+            width: fit-content;
+            padding: 0.3rem 1rem;
+            border-radius: 40px;
+            backdrop-filter: blur(4px);
+            margin-bottom: 1rem;
+        }
+        .hero h1 {
+            font-size: 3.8rem;
+            font-weight: 800;
+            background: linear-gradient(to right, #fff, #c084fc);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            line-height: 1.2;
+        }
+        .typing {
+            font-size: 1.8rem;
+            font-weight: 500;
+            margin: 1rem 0;
+            color: #cbd5e6;
+        }
+        .typing span {
+            color: #a78bfa;
+            border-right: 2px solid #6c63ff;
+            white-space: nowrap;
+        }
+        .hero-stats {
+            display: flex;
+            gap: 2rem;
+            margin: 2rem 0;
+        }
+        .stat {
+            text-align: center;
+        }
+        .stat-num {
+            font-size: 2rem;
+            font-weight: 800;
+            color: #c084fc;
+        }
+        .btn-group {
+            display: flex;
+            gap: 1rem;
+            flex-wrap: wrap;
+        }
+        .btn {
+            padding: 0.8rem 1.8rem;
+            border-radius: 40px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: 0.2s;
+            text-decoration: none;
+            display: inline-block;
+            background: rgba(255,255,255,0.05);
+            backdrop-filter: blur(5px);
+            border: 1px solid rgba(108,99,255,0.6);
+            color: white;
+        }
+        .btn-primary {
+            background: linear-gradient(95deg, #6c63ff, #a855f7);
+            border: none;
+            box-shadow: 0 5px 15px rgba(108,99,255,0.5);
+        }
+        .btn-primary:hover {
+            transform: scale(1.02);
+            box-shadow: 0 8px 22px rgba(108,99,255,0.7);
+        }
+
+        /* skill bars */
+        .skill-item {
+            margin-bottom: 1.5rem;
+        }
+        .skill-name {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 0.5rem;
+        }
+        .progress-bar-bg {
+            height: 10px;
+            background: #1f2035;
+            border-radius: 20px;
+            overflow: hidden;
+        }
+        .progress-fill {
+            height: 100%;
+            width: 0%;
+            background: linear-gradient(90deg, #6c63ff, #b77eff);
+            border-radius: 20px;
+            transition: width 1s ease-out;
+        }
+
+        /* timeline */
+        .timeline {
+            position: relative;
+            padding-left: 2rem;
+        }
+        .timeline-item {
+            position: relative;
+            margin-bottom: 2.5rem;
+            padding-left: 1.5rem;
+            border-left: 2px solid #6c63ff;
+        }
+        .timeline-date {
+            font-size: 0.85rem;
+            color: #a78bfa;
+            font-weight: 600;
+        }
+        .timeline-title {
+            font-size: 1.25rem;
+            font-weight: 700;
+            margin-top: 0.25rem;
+        }
+        /* project cards */
+        .projects-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+        .project-card {
+            background: rgba(25, 27, 43, 0.7);
+            backdrop-filter: blur(8px);
+            border-radius: 1.8rem;
+            padding: 1.5rem;
+            transition: all 0.3s;
+            cursor: pointer;
+        }
+        .project-card i {
+            font-size: 2rem;
+            color: #a78bfa;
+        }
+        /* modal */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0; left: 0;
+            width: 100%; height: 100%;
+            background: rgba(0,0,0,0.8);
+            backdrop-filter: blur(10px);
+            justify-content: center;
+            align-items: center;
+            z-index: 2000;
+        }
+        .modal-content {
+            background: #12141f;
+            max-width: 500px;
+            padding: 2rem;
+            border-radius: 2rem;
+            border: 1px solid #6c63ff;
+        }
+        /* contact form */
+        .contact-form input, .contact-form textarea {
+            width: 100%;
+            background: #1e2036;
+            border: 1px solid #2d2f4a;
+            padding: 1rem;
+            border-radius: 2rem;
+            color: white;
+            margin-bottom: 1rem;
+            font-family: inherit;
+        }
+        .footer {
+            text-align: center;
+            padding: 2rem;
+            border-top: 1px solid rgba(108,99,255,0.2);
+        }
+        .social-links a {
+            color: #cbd5e6;
+            margin: 0 12px;
+            font-size: 1.5rem;
+            transition: 0.2s;
+        }
+        .social-links a:hover {
+            color: #c084fc;
+            transform: translateY(-4px);
+        }
+        .back-to-top {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            background: #6c63ff;
+            width: 48px;
+            height: 48px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            opacity: 0;
+            visibility: hidden;
+            transition: 0.2s;
+            z-index: 99;
+        }
+        .back-to-top.visible {
+            opacity: 1;
+            visibility: visible;
+        }
+        @keyframes fadeUp {
+            0% { opacity: 0; transform: translateY(30px);}
+            100% { opacity: 1; transform: translateY(0);}
+        }
+        .fade-up {
+            animation: fadeUp 0.8s ease forwards;
+        }
+        .hidden-init {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: opacity 0.7s cubic-bezier(0.2, 0.9, 0.4, 1.1), transform 0.7s ease;
+        }
+        .reveal {
+            opacity: 1 !important;
+            transform: translateY(0) !important;
+        }
+        h2 {
+            font-size: 2.5rem;
+            margin-bottom: 2rem;
+            background: linear-gradient(135deg, #fff, #b9a9ff);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+        @media (max-width: 700px) {
+            .hero h1 { font-size: 2.5rem;}
+            .typing { font-size: 1.2rem;}
+        }
+    </style>
+</head>
+<body>
+
+<div class="progress-container">
+    <div class="progress-bar" id="progressBar"></div>
+</div>
+
+<nav class="navbar">
+    <div class="logo">Rakshitha<span style="color:#a78bfa;">.dev</span></div>
+    <div class="menu-icon" id="menuIcon"><i class="fas fa-bars"></i></div>
+    <ul class="nav-links" id="navLinks">
+        <li><a href="#home" class="nav-link">Home</a></li>
+        <li><a href="#about" class="nav-link">About</a></li>
+        <li><a href="#skills" class="nav-link">Skills</a></li>
+        <li><a href="#experience" class="nav-link">Experience</a></li>
+        <li><a href="#projects" class="nav-link">Projects</a></li>
+        <li><a href="#education" class="nav-link">Education</a></li>
+        <li><a href="#contact" class="nav-link">Contact</a></li>
+    </ul>
+</nav>
+
+<main>
+    <!-- Hero Section -->
+    <section id="home" class="hero">
+        <div class="hero-content">
+            <div class="hero-badge"><i class="fas fa-chalkboard-user"></i> Aptitude & Soft Skills Specialist</div>
+            <h1>Rakshitha Sathish</h1>
+            <div class="typing">Transforming potential into <span id="typed-text"></span><span class="cursor">|</span></div>
+            <div class="hero-stats">
+                <div class="stat"><div class="stat-num">1500+</div><div>Students Trained</div></div>
+                <div class="stat"><div class="stat-num">20+</div><div>Institutions</div></div>
+                <div class="stat"><div class="stat-num">3+</div><div>Years Exp</div></div>
+            </div>
+            <div class="btn-group">
+                <a href="#contact" class="btn btn-primary">Hire Me <i class="fas fa-arrow-right"></i></a>
+                <a href="#experience" class="btn">View Experience</a>
+            </div>
+        </div>
+        <div class="hero-avatar glass-card" style="padding: 1.5rem; text-align: center;">
+            <i class="fas fa-user-graduate" style="font-size: 8rem; color: #a78bfa;"></i>
+            <p style="margin-top: 10px;">M.Sc. Mathematics</p>
+        </div>
+    </section>
+
+    <!-- About -->
+    <section id="about">
+        <h2><i class="fas fa-user-astronaut"></i> About Me</h2>
+        <div class="glass-card" style="padding: 2rem;">
+            <p style="font-size: 1.2rem; line-height: 1.6;">Dedicated Aptitude Trainer with 3+ years of experience delivering Quantitative, Logical Reasoning, and Soft Skills training. Skilled in custom modules, mentoring for campus placements, and company-specific programs (Infosys, Accenture, Wipro). I simplify complex concepts, boost placement success rates, and empower students with interactive teaching methods.</p>
+            <div style="margin-top: 1.5rem; display: flex; gap: 1rem; flex-wrap: wrap;">
+                <span class="btn" style="background:#2d2f4a;"><i class="fas fa-phone-alt"></i> +91 9141711666</span>
+                <span class="btn" style="background:#2d2f4a;"><i class="fas fa-envelope"></i> rakshithasathish99@gmail.com</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- Skills with animated bars -->
+    <section id="skills">
+        <h2><i class="fas fa-chart-line"></i> Core Competencies</h2>
+        <div class="glass-card" style="padding: 2rem;">
+            <div class="skill-item"><div class="skill-name"><span>Quantitative Aptitude</span><span>95%</span></div><div class="progress-bar-bg"><div class="progress-fill" data-width="95"></div></div></div>
+            <div class="skill-item"><div class="skill-name"><span>Logical Reasoning</span><span>92%</span></div><div class="progress-bar-bg"><div class="progress-fill" data-width="92"></div></div></div>
+            <div class="skill-item"><div class="skill-name"><span>Data Interpretation</span><span>89%</span></div><div class="progress-bar-bg"><div class="progress-fill" data-width="89"></div></div></div>
+            <div class="skill-item"><div class="skill-name"><span>Soft Skills & Interview Prep</span><span>94%</span></div><div class="progress-bar-bg"><div class="progress-fill" data-width="94"></div></div></div>
+            <div class="skill-item"><div class="skill-name"><span>Company Specific Training (Infosys, Accenture, Wipro)</span><span>90%</span></div><div class="progress-bar-bg"><div class="progress-fill" data-width="90"></div></div></div>
+        </div>
+    </section>
+
+    <!-- Experience Timeline -->
+    <section id="experience">
+        <h2><i class="fas fa-briefcase"></i> Professional Journey</h2>
+        <div class="timeline glass-card" style="padding: 2rem;">
+            <div class="timeline-item"><div class="timeline-date">Sept 2025 – Present</div><div class="timeline-title">Aptitude Trainer @ QSpiders, Mysore</div><p>Delivering advanced aptitude training, mock tests, placement strategies for IT roles. Enhanced student selection rates.</p></div>
+            <div class="timeline-item"><div class="timeline-date">Sept 2022 – July 2025</div><div class="timeline-title">Aptitude & Soft Skills Trainer @ Genplus Training & Consulting</div><p>Trained 1500+ students across 20+ institutions, designed company-specific modules for Infosys, Accenture, Wipro. Mentored students in test-taking strategies & time management.</p></div>
+        </div>
+        <div class="glass-card" style="margin-top: 2rem; padding: 1.5rem;"><h3><i class="fas fa-trophy"></i> Key Achievements</h3><ul style="margin-left: 1.5rem;"><li>✨ Improved placement outcomes significantly for leading IT firms</li><li>✨ Recognized for interactive teaching & high-impact workshops</li><li>✨ Scalable aptitude content adopted by multiple institutions</li></ul></div>
+    </section>
+
+    <!-- Projects / initiatives -->
+    <section id="projects">
+        <h2><i class="fas fa-laptop-code"></i> Flagship Projects</h2>
+        <div class="projects-grid">
+            <div class="project-card" data-modal="modal1"><i class="fas fa-chalkboard"></i><h3 style="margin: 1rem 0;">Company-specific Mock Test Suite</h3><p>Designed 500+ pattern-based questions for Infosys, Accenture, Wipro drives. Raised selection ratio by 35%.</p><span style="color:#a78bfa;">Click for details →</span></div>
+            <div class="project-card" data-modal="modal2"><i class="fas fa-brain"></i><h3>Memory & Productivity Workshops</h3><p>Conducted 15+ workshops blending cognitive techniques with aptitude, benefitted 800+ students.</p><span style="color:#a78bfa;">Click for details →</span></div>
+            <div class="project-card" data-modal="modal3"><i class="fas fa-chart-simple"></i><h3>Placement Readiness Program</h3><p>End-to-end curriculum with soft skills, group discussions & mock interviews. 93% positive feedback.</p><span style="color:#a78bfa;">Click for details →</span></div>
+        </div>
+    </section>
+
+    <!-- Education + certification style -->
+    <section id="education">
+        <h2><i class="fas fa-graduation-cap"></i> Education & Certifications</h2>
+        <div class="glass-card" style="padding: 2rem;">
+            <div><i class="fas fa-university"></i> <strong>Master of Science (M.Sc.) in Mathematics</strong> — University of Mysore (2022)</div>
+            <div style="margin-top: 1.5rem;"><i class="fas fa-certificate"></i> <strong>Certifications:</strong> Advanced Aptitude Pedagogy, Soft Skills Facilitator, NPTEL – Reasoning & Analytics</div>
+        </div>
+    </section>
+
+    <!-- Contact + socials -->
+    <section id="contact">
+        <h2><i class="fas fa-paper-plane"></i> Let's Connect</h2>
+        <div style="display: flex; flex-wrap: wrap; gap: 2rem;">
+            <div class="glass-card" style="flex:1; padding: 2rem;">
+                <form id="contactFormUI" class="contact-form">
+                    <input type="text" placeholder="Your Name" required>
+                    <input type="email" placeholder="Email Address" required>
+                    <textarea rows="4" placeholder="Message / Collaboration"></textarea>
+                    <button type="submit" class="btn btn-primary" style="width:100%">Send Message <i class="fas fa-paper-plane"></i></button>
+                    <p style="font-size:0.8rem; margin-top: 1rem;">📬 UI Demo - Your message will be simulated.</p>
+                </form>
+            </div>
+            <div class="glass-card" style="flex:1; padding: 2rem; text-align: center;">
+                <h3>Direct Contact</h3>
+                <p><i class="fas fa-phone-alt"></i> +91 9141711666</p>
+                <p><i class="fas fa-envelope"></i> rakshithasathish99@gmail.com</p>
+                <div class="social-links" style="margin-top: 2rem;">
+                    <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                    <a href="#"><i class="fab fa-github"></i></a>
+                    <a href="#"><i class="fab fa-twitter"></i></a>
+                    <a href="#"><i class="fab fa-instagram"></i></a>
+                </div>
+            </div>
+        </div>
+    </section>
+</main>
+
+<footer class="footer">
+    <p>© 2026 Rakshitha Sathish — Transforming Aptitude, Empowering Careers</p>
+</footer>
+<div class="back-to-top" id="backToTop"><i class="fas fa-arrow-up"></i></div>
+
+<!-- Modals container -->
+<div id="modal1" class="modal"><div class="modal-content"><h3>Mock Test Suite</h3><p>Complete test bank with real-time analytics, designed for Infosys, Accenture, and Wipro pattern. Helped 500+ students achieve top percentiles.</p><button class="btn close-modal">Close</button></div></div>
+<div id="modal2" class="modal"><div class="modal-content"><h3>Memory & Productivity</h3><p>Workshops covering speed math, memory techniques, and time management boosted student performance across competitive exams.</p><button class="btn close-modal">Close</button></div></div>
+<div id="modal3" class="modal"><div class="modal-content"><h3>Placement Readiness</h3><p>Customized training with GD sessions, mock interviews, and personality development — 100% improvement in student confidence.</p><button class="btn close-modal">Close</button></div></div>
+
+<script>
+    // Intersection Observer for scroll animations
+    const hiddenElements = document.querySelectorAll('.hidden-init');
+    const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+            if (entry.isIntersecting) {
+                entry.target.classList.add('reveal');
+                observer.unobserve(entry.target);
+            }
+        });
+    }, { threshold: 0.15 });
+    document.querySelectorAll('section, .glass-card, .timeline, .projects-grid > div, .hero-content, .hero-avatar').forEach(el => {
+        el.classList.add('hidden-init');
+        observer.observe(el);
+    });
+    // Force reveal hero fast
+    setTimeout(() => {
+        document.querySelectorAll('.hero-content, .hero-avatar').forEach(e => e.classList.add('reveal'));
+    }, 100);
+
+    // Typing effect
+    const roles = ["Quantitative Aptitude", "Logical Reasoning", "Soft Skills Trainer", "Placement Specialist"];
+    let idx = 0, charIdx = 0, isDeleting = false;
+    const typedSpan = document.getElementById('typed-text');
+    function typeEffect() {
+        let current = roles[idx];
+        if (isDeleting) {
+            typedSpan.innerText = current.substring(0, charIdx-1);
+            charIdx--;
+        } else {
+            typedSpan.innerText = current.substring(0, charIdx+1);
+            charIdx++;
+        }
+        if (!isDeleting && charIdx === current.length) {
+            isDeleting = true;
+            setTimeout(typeEffect, 2000);
+            return;
+        }
+        if (isDeleting && charIdx === 0) {
+            isDeleting = false;
+            idx = (idx+1)%roles.length;
+            setTimeout(typeEffect, 300);
+            return;
+        }
+        setTimeout(typeEffect, isDeleting ? 70 : 120);
+    }
+    typeEffect();
+
+    // Progress Bar
+    window.addEventListener('scroll', () => {
+        const winScroll = document.documentElement.scrollTop;
+        const height = document.documentElement.scrollHeight - window.innerHeight;
+        const scrolled = (winScroll / height) * 100;
+        document.getElementById('progressBar').style.width = scrolled + "%";
+        // back to top visibility
+        const backBtn = document.getElementById('backToTop');
+        if (winScroll > 300) backBtn.classList.add('visible');
+        else backBtn.classList.remove('visible');
+        // active nav highlight
+        const sections = document.querySelectorAll('section');
+        let current = "";
+        sections.forEach(sec => {
+            const secTop = sec.offsetTop - 100;
+            if (winScroll >= secTop) current = sec.getAttribute('id');
+        });
+        document.querySelectorAll('.nav-link').forEach(link => {
+            link.classList.remove('active');
+            if (link.getAttribute('href') === `#${current}`) link.classList.add('active');
+        });
+    });
+    
+    // skill bars on view
+    const skillObserver = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+            if (entry.isIntersecting) {
+                const fills = entry.target.querySelectorAll('.progress-fill');
+                fills.forEach(fill => {
+                    const width = fill.getAttribute('data-width');
+                    fill.style.width = width + '%';
+                });
+                skillObserver.unobserve(entry.target);
+            }
+        });
+    }, { threshold: 0.5 });
+    document.querySelectorAll('#skills .glass-card').forEach(el => skillObserver.observe(el));
+
+    // Modal logic
+    const modals = document.querySelectorAll('.modal');
+    document.querySelectorAll('.project-card').forEach(card => {
+        card.addEventListener('click', () => {
+            const modalId = card.getAttribute('data-modal');
+            const modal = document.getElementById(modalId);
+            if(modal) modal.style.display = 'flex';
+        });
+    });
+    document.querySelectorAll('.close-modal').forEach(btn => {
+        btn.addEventListener('click', () => {
+            modals.forEach(m => m.style.display = 'none');
+        });
+    });
+    window.addEventListener('click', (e) => {
+        modals.forEach(m => { if (e.target === m) m.style.display = 'none'; });
+    });
+    // Back to top
+    document.getElementById('backToTop').addEventListener('click', () => {
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+    // Contact form demo alert
+    const contactForm = document.getElementById('contactFormUI');
+    contactForm.addEventListener('submit', (e) => {
+        e.preventDefault();
+        alert("✨ Thanks for reaching out! (Demo mode — Rakshitha will connect with you soon) ✨");
+        contactForm.reset();
+    });
+    // Mobile navigation toggle
+    const menuIcon = document.getElementById('menuIcon');
+    const navLinksList = document.getElementById('navLinks');
+    menuIcon.addEventListener('click', () => {
+        navLinksList.classList.toggle('active');
+    });
+    document.querySelectorAll('.nav-link').forEach(link => {
+        link.addEventListener('click', () => {
+            navLinksList.classList.remove('active');
+        });
+    });
+    // final intersection for any leftover
+    window.dispatchEvent(new Event('scroll'));
+</script>
+</body>
+</html>
